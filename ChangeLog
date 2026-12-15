@@ -1,6 +1,20 @@
-1.2.4 - [unreleased]
+1.2.4 - Tuesday 15 December 2026
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+- Updated: Tested on PHP 8.6. The test suite passes on 8.6 with deprecations
+  turned into errors, every file in src/ and tests/ lints on PHP 7.4, 8.0 and
+  8.6, CI runs the suite on 8.6, and the README has a section "PHP 8.6
+  compatibility" on what was checked and where problems could still come up.
+- Fixed: ezcWebdavMemoryBackend no longer passes null to strlen() for a
+  resource created without content (deprecated since PHP 8.1), and the
+  transport no longer does so when it computes the Content-Length of a HEAD
+  response for such a resource.
+- Fixed: The lock plugin's COPY and MOVE handlers declare the property
+  lockDiscoveryProp instead of creating it dynamically (deprecated since PHP
+  8.2).
+- Fixed: The tests raise no deprecations on PHP 8.4 to 8.6: declared test
+  properties, setAccessible() only before PHP 8.1, no E_STRICT, an explicitly
+  nullable parameter, and spl_autoload_register() in tests/scripts. Tests only.
 - Fixed: A Destination header that points to another server, scheme or port
   is rejected with 502 Bad Gateway instead of being treated as a local path.
 - Added: The server option propFindDepthInfinity (default true). When set to

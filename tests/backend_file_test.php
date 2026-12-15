@@ -590,6 +590,18 @@ class ezcWebdavFileBackendTest extends ezcTestCase
     }
 
     /**
+     * Skips the test when it runs as root, who can read and write files whose
+     * permissions the test removed, so the expected failure never happens.
+     */
+    protected function skipIfRoot()
+    {
+        if ( function_exists( 'posix_geteuid' ) && posix_geteuid() === 0 )
+        {
+            $this->markTestSkipped( 'Running as root: file permissions are not enforced for root.' );
+        }
+    }
+
+    /**
      * Creates <temp>/outside/secret.txt and returns the directory.
      */
     protected function createOutsideDirectory()
@@ -977,6 +989,7 @@ class ezcWebdavFileBackendTest extends ezcTestCase
 
     public function testResourceCopyDepthInfinityErrors()
     {
+        $this->skipIfRoot();
         $backend = new ezcWebdavFileBackend( $this->tempDir . 'backend/' );
 
         // Cause error by making file not readable
@@ -1204,6 +1217,7 @@ class ezcWebdavFileBackendTest extends ezcTestCase
 
     public function testResourceMoveDepthInfinityErrors()
     {
+        $this->skipIfRoot();
         $backend = new ezcWebdavFileBackend( $this->tempDir . 'backend/' );
 
         // Cause error by making file not readable
@@ -1335,6 +1349,7 @@ class ezcWebdavFileBackendTest extends ezcTestCase
 
     public function testResourceDeleteCausedError()
     {
+        $this->skipIfRoot();
         $backend = new ezcWebdavFileBackend( $this->tempDir . 'backend/' );
 
         $this->assertTrue(
@@ -1374,6 +1389,7 @@ class ezcWebdavFileBackendTest extends ezcTestCase
 
     public function testResourceDeleteFailure()
     {
+        $this->skipIfRoot();
         $backend = new ezcWebdavFileBackend( $this->tempDir . 'backend/' );
 
         $this->assertTrue(
@@ -2612,6 +2628,7 @@ class ezcWebdavFileBackendTest extends ezcTestCase
     // ezcWebdavFileBackend
     public function testLockDirNotWritable()
     {
+        $this->skipIfRoot();
         $backendDir = $this->tempDir . 'backend/';
         $backend = new ezcWebdavFileBackend( $backendDir );
 
@@ -2637,6 +2654,7 @@ class ezcWebdavFileBackendTest extends ezcTestCase
     // ezcWebdavFileBackend
     public function testLockFileNotWritable()
     {
+        $this->skipIfRoot();
         $backendDir = $this->tempDir . 'backend/';
         $backend = new ezcWebdavFileBackend( $backendDir );
 

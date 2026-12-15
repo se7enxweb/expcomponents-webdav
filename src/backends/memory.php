@@ -279,7 +279,7 @@ class ezcWebdavMemoryBackend extends ezcWebdavSimpleBackend implements ezcWebdav
                 new ezcWebdavGetContentLengthProperty(
                     $isCollection ?
                         ezcWebdavGetContentLengthProperty::COLLECTION :
-                        (string) strlen( $this->content[$name] )
+                        (string) strlen( (string) $this->content[$name] )
                 )
             );
 

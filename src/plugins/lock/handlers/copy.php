@@ -66,6 +66,13 @@ class ezcWebdavLockCopyRequestResponseHandler extends ezcWebdavLockRequestRespon
     protected $sourcePaths;
 
     /**
+     * Lock discovery property of the destination, if it is locked.
+     *
+     * @var ezcWebdavLockDiscoveryProperty|null
+     */
+    protected $lockDiscoveryProp;
+
+    /**
      * Handles COPY requests.
      *
      * Performs all lock related checks necessary for the COPY request. In case

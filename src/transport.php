@@ -1428,7 +1428,7 @@ class ezcWebdavTransport
         // Generate default Content-Length header if necessary
         if ( $response->getHeader( 'Content-Length' ) === null )
         {
-            $response->setHeader( 'Content-Length', strlen( $response->resource->content ) );
+            $response->setHeader( 'Content-Length', strlen( (string) $response->resource->content ) );
         }
         return new ezcWebdavEmptyDisplayInformation( $response );
     }

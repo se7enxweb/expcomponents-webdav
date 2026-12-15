@@ -135,7 +135,7 @@ class ezcWebdavTransportTest extends ezcTestCase
         );
         
         // Silence warning of headers already been send, but keep other errors
-        $errRep = error_reporting( ( E_ALL | E_STRICT ) & ~E_WARNING );
+        $errRep = error_reporting( E_ALL & ~E_WARNING );
         
         $res = ezcWebdavServer::getInstance()->transport->handleResponse( $response );
         

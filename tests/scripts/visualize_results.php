@@ -2,10 +2,7 @@
 
 require_once dirname( __FILE__ ) . '/../../../Base/src/base.php';
 
-function __autoload( $className )
-{
-    ezcBase::autoload( $className );
-}
+spl_autoload_register( array( 'ezcBase', 'autoload' ) );
 
 function loadFiles( array $files )
 {

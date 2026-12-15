@@ -8,7 +8,7 @@ class ezcWebdavClientTestSuite extends \PHPUnit\Framework\TestSuite
 
     protected $setup;
 
-    public function __construct( $name, $dataFile, ezcWebdavClientTestSetup $setup = null )
+    public function __construct( $name, $dataFile, ?ezcWebdavClientTestSetup $setup = null )
     {
         $this->name = "Client: $name";
         $this->testSets = new ezcWebdavTestSetContainer(

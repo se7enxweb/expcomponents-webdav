@@ -2,10 +2,7 @@
 
 // Intialize autoload
 require_once '/home/kore/devel/ezcomponents/trunk/Base/src/base.php';
-function __autoload( $class )
-{
-    ezcBase::autoload( $class );
-}
+spl_autoload_register( array( 'ezcBase', 'autoload' ) );
 
 // Create log directory for current request
 mkdir( 

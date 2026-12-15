@@ -37,6 +37,8 @@
  */
 class ezcWebdavMemoryBackendTest extends ezcTestCase
 {
+    protected $tmp;
+
 	public static function suite()
 	{
 		return new \PHPUnit\Framework\TestSuite( 'ezcWebdavMemoryBackendTest' );

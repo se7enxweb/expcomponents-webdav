@@ -151,7 +151,6 @@ class ezcWebdavPluginRegistryTest extends ezcTestCase
     {
         $cfg = new fooCustomWebdavPluginConfiguration();
         $reg = new ezcWebdavPluginRegistry();
-        $reg->namespace = true;
 
         $reg->registerPlugin( $cfg );
         

@@ -18,7 +18,11 @@ class ezcWebdavTestAttributeAssert
             $class = $parent;
         }
         $property = $class->getProperty( $attributeName );
-        $property->setAccessible( true );
+        if ( PHP_VERSION_ID < 80100 )
+        {
+            // A no-op since PHP 8.1, deprecated since 8.5
+            $property->setAccessible( true );
+        }
         return is_object( $classOrObject ) ? $property->getValue( $classOrObject ) : $property->getValue();
     }
 

@@ -35,6 +35,13 @@ class ezcWebdavClientTest extends ezcTestCase
     protected $setup;
 
     /**
+     * Temporary directory of the test.
+     *
+     * @var string
+     */
+    protected $tmpDir;
+
+    /**
      * Test case ID.
      * 
      * @var int

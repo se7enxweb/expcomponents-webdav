@@ -284,7 +284,7 @@ class ezcWebdavBasicServerTest extends ezcTestCase
         $backend = new ezcWebdavMemoryBackend();
 
         // Silence warning of headers already been send, but keep other errors
-        $errRep = error_reporting( ( E_ALL | E_STRICT ) & ~E_WARNING );
+        $errRep = error_reporting( E_ALL & ~E_WARNING );
 
         // Avoid printing response
         ob_start();
@@ -329,7 +329,7 @@ class ezcWebdavBasicServerTest extends ezcTestCase
         }
         $webdav->options->propFindDepthInfinity = false;
 
-        $errRep = error_reporting( ( E_ALL | E_STRICT ) & ~E_WARNING );
+        $errRep = error_reporting( E_ALL & ~E_WARNING );
         ob_start();
         $webdav->handle( new ezcWebdavMemoryBackend() );
         ob_end_clean();
@@ -376,7 +376,7 @@ class ezcWebdavBasicServerTest extends ezcTestCase
         $backend = new ezcWebdavMemoryBackend();
 
         // Silence warning of headers already been send, but keep other errors
-        $errRep = error_reporting( ( E_ALL | E_STRICT ) & ~E_WARNING );
+        $errRep = error_reporting( E_ALL & ~E_WARNING );
 
         // Avoid printing response
         ob_start();

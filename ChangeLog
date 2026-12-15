@@ -1,3 +1,14 @@
+1.2.5 - Tuesday 15 December 2026
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed: The six permission tests of ezcWebdavFileBackendTest skip with a
+  clear message when the suite runs as root. Root can read and write the
+  files and directories the tests make inaccessible, so four of them failed
+  and two (testLockDirNotWritable, testLockFileNotWritable) passed without an
+  assertion. Run as an ordinary user they run as before. Tests only.
+- Updated: README.md no longer lists the root test failures under "Where
+  problems could still come up".
+
 1.2.4 - Tuesday 15 December 2026
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 

@@ -73,14 +73,16 @@ The component runs on PHP 8.6 without deprecations from its own code.
 - Passing null to non-nullable internal parameters is deprecated since 8.1 and
   stays so in 8.6.
 
+- The file backend's six permission tests (`testLockDirNotWritable`,
+  `testResourceDeleteFailure` and others) skip when the suite runs as root, with
+  the message "Running as root: file permissions are not enforced for root.",
+  because root can read and write the files they make inaccessible. Run as an
+  ordinary user, as in CI, they run and pass.
+
 ### Where problems could still come up
 
 - Code paths the tests do not reach, including deprecated functions kept behind a
   PHP version check and properties set dynamically by calling code.
-- The file backend's permission tests (`testLockDirNotWritable`,
-  `testResourceDeleteFailure` and others) cannot fail a write when the suite runs as
-  root, so four of them fail and two are reported as risky under root on every PHP
-  version. Run the suite as an ordinary user.
 - Real WebDAV clients and HTTP servers (SAPI, header handling, large uploads) are
   covered only through recorded client sessions, not live.
 - DOM/libxml versions and file system behaviour (locking, permissions) differ by
